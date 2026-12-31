@@ -72,9 +72,12 @@ window.MEMORA_PAGES.sample = (() => {
         id="sample-music-btn"
         class="music-toggle-btn ${playing ? "is-playing" : ""}"
         aria-pressed="${playing}"
+        aria-label="${playing ? "Pause background music" : "Play background music"}"
       >
-        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>${playing ? "Music On" : "Music Off"}</span>
+        <span class="music-btn-icon" aria-hidden="true">
+          ${playing ? `<span class="eq-bars"><span></span><span></span><span></span></span>` : I.play}
+        </span>
+        <span class="music-btn-label">${playing ? "Pause Music" : "Play Music"}</span>
       </button>
     `;
   }
@@ -380,14 +383,21 @@ window.MEMORA_PAGES.sample = (() => {
     }
   }
 
+  let musicListenerBound = false;
+
   function syncMusicBtn() {
     const btn = document.getElementById("sample-music-btn");
     if (!btn) return;
     const playing = music.isPlaying();
     btn.classList.toggle("is-playing", playing);
     btn.setAttribute("aria-pressed", String(playing));
-    const label = btn.querySelector("span:last-child");
-    if (label) label.textContent = playing ? "Music On" : "Music Off";
+    btn.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
+    const icon = btn.querySelector(".music-btn-icon");
+    if (icon) {
+      icon.innerHTML = playing ? `<span class="eq-bars"><span></span><span></span><span></span></span>` : I.play;
+    }
+    const label = btn.querySelector(".music-btn-label");
+    if (label) label.textContent = playing ? "Pause Music" : "Play Music";
   }
 
   function mount() {
@@ -427,7 +437,7 @@ window.MEMORA_PAGES.sample = (() => {
       });
     });
 
-    // Music toggle
+    // Music toggle (synced across global event so state never desyncs)
     const musicBtn = document.getElementById("sample-music-btn");
     if (musicBtn) {
       musicBtn.addEventListener("click", () => {
@@ -435,6 +445,10 @@ window.MEMORA_PAGES.sample = (() => {
         syncMusicBtn();
         showToast(playing ? "Gentle sample melody playing ♫" : "Background music paused.");
       });
+    }
+    if (!musicListenerBound) {
+      musicListenerBound = true;
+      window.addEventListener("memora:music-change", syncMusicBtn);
     }
 
     // Gallery filters
