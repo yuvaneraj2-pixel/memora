@@ -110,6 +110,23 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
+    // Global floating music button so visitors can always pause audio on any page
+    const floatMusicBtn = document.getElementById("floating-music-btn");
+    if (floatMusicBtn) {
+      const syncFloat = () => {
+        const playing = window.MEMORA_CORE.music.isPlaying();
+        floatMusicBtn.hidden = !playing;
+        floatMusicBtn.classList.toggle("is-playing", playing);
+        floatMusicBtn.setAttribute("aria-pressed", String(playing));
+      };
+      floatMusicBtn.addEventListener("click", () => {
+        window.MEMORA_CORE.music.stop();
+        window.MEMORA_CORE.showToast("Background music paused.");
+      });
+      window.addEventListener("memora:music-change", syncFloat);
+      syncFloat();
+    }
   }
 
   function hideLoader() {
