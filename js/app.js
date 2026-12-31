@@ -1,36 +1,107 @@
 /* ==========================================================================
    MEMORA — Client-Side Router, Navigation & App Bootstrap
-   Hash routing works seamlessly on static hosts, preview servers, & refresh.
+   Separate dedicated routes for the business showcase AND all 6 sample pages.
+   Browser Back/Forward navigation works natively via hash routing.
    ========================================================================== */
 
 (() => {
   const routes = {
     "/": {
       page: "home",
+      nav: "/",
       title: "MEMORA — Every Memory Deserves a Website"
     },
     "/sample": {
-      page: "sample",
+      page: "sampleHome",
+      nav: "/sample",
       title: "Explore Sample Website — MEMORA"
+    },
+    "/sample/home": {
+      page: "sampleHome",
+      nav: "/sample",
+      title: "Sample Home — A Little Universe of Memories | MEMORA"
+    },
+    "/home": {
+      page: "sampleHome",
+      nav: "/sample",
+      title: "Sample Home — A Little Universe of Memories | MEMORA"
+    },
+    "/our-story": {
+      page: "sampleStory",
+      nav: "/sample",
+      title: "Our Story & Timeline — Sample | MEMORA"
+    },
+    "/sample/our-story": {
+      page: "sampleStory",
+      nav: "/sample",
+      title: "Our Story & Timeline — Sample | MEMORA"
+    },
+    "/gallery": {
+      page: "sampleGallery",
+      nav: "/sample",
+      title: "Memories Gallery — Sample | MEMORA"
+    },
+    "/sample/gallery": {
+      page: "sampleGallery",
+      nav: "/sample",
+      title: "Memories Gallery — Sample | MEMORA"
+    },
+    "/letter": {
+      page: "sampleLetter",
+      nav: "/sample",
+      title: "My Letter — Sample | MEMORA"
+    },
+    "/sample/letter": {
+      page: "sampleLetter",
+      nav: "/sample",
+      title: "My Letter — Sample | MEMORA"
+    },
+    "/wishes": {
+      page: "sampleWishes",
+      nav: "/sample",
+      title: "Wishes — Sample | MEMORA"
+    },
+    "/sample/wishes": {
+      page: "sampleWishes",
+      nav: "/sample",
+      title: "Wishes — Sample | MEMORA"
+    },
+    "/surprise": {
+      page: "sampleSurprise",
+      nav: "/sample",
+      title: "Special Surprise — Sample | MEMORA"
+    },
+    "/sample/surprise": {
+      page: "sampleSurprise",
+      nav: "/sample",
+      title: "Special Surprise — Sample | MEMORA"
     },
     "/packages": {
       page: "packages",
+      nav: "/packages",
       title: "Packages & Order (₹699) — MEMORA"
     },
     "/details": {
       page: "details",
+      nav: "/details",
       title: "All Details & FAQs — MEMORA"
     },
     "/contact": {
       page: "contact",
+      nav: "/contact",
       title: "Contact Studio — MEMORA"
     }
   };
 
+  let currentModule = null;
+
   function parseHash() {
     const raw = window.location.hash.replace(/^#/, "") || "/";
     const [pathPart, queryPart] = raw.split("?");
-    const normalizedPath = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+    let normalizedPath = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+    if (normalizedPath.length > 1 && normalizedPath.endsWith("/")) {
+      normalizedPath = normalizedPath.slice(0, -1);
+    }
     const params = {};
     if (queryPart) {
       const sp = new URLSearchParams(queryPart);
@@ -39,9 +110,9 @@
     return { path: routes[normalizedPath] ? normalizedPath : "/", params };
   }
 
-  function updateActiveNav(path) {
+  function updateActiveNav(navKey) {
     document.querySelectorAll("[data-route]").forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("data-route") === path);
+      link.classList.toggle("is-active", link.getAttribute("data-route") === navKey);
     });
   }
 
@@ -52,8 +123,13 @@
     const outlet = document.getElementById("main-content");
     if (!outlet || !pageModule) return;
 
+    if (currentModule && typeof currentModule.unmount === "function") {
+      currentModule.unmount();
+    }
+    currentModule = pageModule;
+
     document.title = meta.title;
-    updateActiveNav(path);
+    updateActiveNav(meta.nav || path);
 
     outlet.innerHTML = pageModule.render(params);
     if (typeof pageModule.mount === "function") {
@@ -80,7 +156,7 @@
       setOpen(!drawer.classList.contains("is-open"));
     });
 
-    drawer.querySelectorAll("[data-close-drawer], .mobile-nav-link").forEach((el) => {
+    drawer.querySelectorAll("[data-close-drawer], .mobile-nav-link, .mobile-sublink").forEach((el) => {
       el.addEventListener("click", () => setOpen(false));
     });
 
@@ -111,7 +187,7 @@
       });
     }
 
-    // Global floating music button so visitors can always pause audio on any page
+    // Global floating music button so visitors can pause audio on any page
     const floatMusicBtn = document.getElementById("floating-music-btn");
     if (floatMusicBtn) {
       const syncFloat = () => {
@@ -132,10 +208,10 @@
   function hideLoader() {
     const loader = document.getElementById("app-loader");
     if (!loader) return;
-    const delay = window.MEMORA_CORE.prefersReducedMotion() ? 60 : 520;
+    const delay = window.MEMORA_CORE.prefersReducedMotion() ? 60 : 480;
     setTimeout(() => {
       loader.classList.add("is-hidden");
-      setTimeout(() => loader.remove(), 600);
+      setTimeout(() => loader.remove(), 560);
     }, delay);
   }
 
