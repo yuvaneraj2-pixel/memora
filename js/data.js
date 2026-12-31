@@ -195,38 +195,70 @@ window.MEMORA_DATA = {
   sampleTimeline: [
     {
       date: "Chapter 01",
+      tag: "The Beginning",
+      icon: "sparkles",
       title: "The Day Everything Changed",
       text: "The moment a simple conversation turned into a memory worth holding onto. (Your own date and story appear here.)"
     },
     {
       date: "Chapter 02",
+      tag: "First Milestone",
+      icon: "heart",
       title: "Our First Unforgettable Celebration",
       text: "From shared smiles to late-night laughs — this chapter frames the moment you first realized how special the bond truly was."
     },
     {
       date: "Chapter 03",
+      tag: "Growing Closer",
+      icon: "camera",
       title: "Through Every Little Season",
       text: "Quiet wins, exciting surprises, and milestones that made the journey richer together. Fully personalized with your words."
     },
     {
       date: "Chapter 04",
+      tag: "Still Unfolding",
+      icon: "crown",
       title: "Today & Every Chapter Ahead",
       text: "A heartfelt toast to everything already lived and every beautiful memory still waiting to happen."
+    }
+  ],
+
+  sampleReasons: [
+    {
+      num: "01",
+      frontTitle: "Your Quiet Warmth",
+      frontHint: "Tap to flip card",
+      backText: "You have a way of turning ordinary days into calm, unforgettable memories just by being yourself."
+    },
+    {
+      num: "02",
+      frontTitle: "Every Shared Laugh",
+      frontHint: "Tap to flip card",
+      backText: "From tiny inside jokes to big milestone celebrations, every moment feels brighter when shared with you."
+    },
+    {
+      num: "03",
+      frontTitle: "What Lies Ahead",
+      frontHint: "Tap to flip card",
+      backText: "Here is to countless new snapshots, heartfelt letters, and chapters waiting to be framed forever."
     }
   ],
 
   sampleWishes: [
     {
       quote: "May every single day ahead bring you the same warmth, calm, and quiet happiness you bring to everyone around you.",
-      author: "A Heartfelt Wish — Sample Card"
+      author: "A Heartfelt Wish — Sample Card",
+      likes: 12
     },
     {
       quote: "Some moments pass in seconds, yet stay in the heart forever. Thank you for making ordinary days feel extraordinary.",
-      author: "From Someone Who Cares — Sample Card"
+      author: "From Someone Who Cares — Sample Card",
+      likes: 9
     },
     {
       quote: "Here is to brighter mornings, louder laughter, meaningful adventures, and memories we will smile about years from now.",
-      author: "Best Wishes Always — Sample Card"
+      author: "Best Wishes Always — Sample Card",
+      likes: 15
     }
   ],
 
