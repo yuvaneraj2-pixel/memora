@@ -186,13 +186,16 @@ window.MEMORA_CORE = (() => {
     });
   }
 
-  /* Gentle Built-In Web Audio Ambient Music Box (zero external audio files) */
+  /* Gentle Built-In Web Audio Ambient Music Box (instant stop + zero lingering notes) */
   const music = (() => {
     let ctx = null;
     let masterGain = null;
     let timer = null;
+    let cleanupTimer = null;
     let step = 0;
     let playing = false;
+    let lastToggleAt = 0;
+    const activeNodes = new Set();
 
     // Warm romantic arpeggio sequence (Fmaj7 - Dm7 - Bbmaj7 - Csus4)
     const chords = [
@@ -202,24 +205,39 @@ window.MEMORA_CORE = (() => {
       [261.63, 349.23, 392.0, 523.25]
     ];
 
-    function playNote(freq, duration = 1.85, vol = 0.14) {
-      if (!ctx || !masterGain) return;
+    function emit() {
+      window.dispatchEvent(new CustomEvent("memora:music-change", { detail: { playing } }));
+    }
+
+    function stopActiveNodes() {
+      activeNodes.forEach((node) => {
+        try {
+          node.stop();
+        } catch {}
+        try {
+          node.disconnect();
+        } catch {}
+      });
+      activeNodes.clear();
+    }
+
+    function playNote(freq, duration = 1.65, vol = 0.14) {
+      if (!ctx || !masterGain || !playing) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const oscOver = ctx.createOscillator();
       const gain = ctx.createGain();
+      const overGain = ctx.createGain();
 
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now);
 
       oscOver.type = "triangle";
       oscOver.frequency.setValueAtTime(freq * 2, now);
-
-      const overGain = ctx.createGain();
-      overGain.gain.setValueAtTime(0.14, now);
+      overGain.gain.setValueAtTime(0.12, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.05);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.045);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(gain);
@@ -227,43 +245,98 @@ window.MEMORA_CORE = (() => {
       overGain.connect(gain);
       gain.connect(masterGain);
 
+      activeNodes.add(osc);
+      activeNodes.add(oscOver);
+      osc.onended = () => {
+        activeNodes.delete(osc);
+        try { gain.disconnect(); } catch {}
+      };
+      oscOver.onended = () => {
+        activeNodes.delete(oscOver);
+        try { overGain.disconnect(); } catch {}
+      };
+
       osc.start(now);
       oscOver.start(now);
-      osc.stop(now + duration + 0.05);
-      oscOver.stop(now + duration + 0.05);
+      osc.stop(now + duration + 0.04);
+      oscOver.stop(now + duration + 0.04);
     }
 
     function tick() {
+      if (!playing || !ctx || ctx.state !== "running") return;
       const chordIndex = Math.floor(step / 4) % chords.length;
       const noteIndex = step % 4;
       const chord = chords[chordIndex];
       const freq = chord[noteIndex];
       if (noteIndex === 0) {
-        playNote(chord[0] / 2, 3.2, 0.09);
+        playNote(chord[0] / 2, 2.8, 0.09);
       }
-      playNote(freq, 1.9, 0.12);
+      playNote(freq, 1.65, 0.12);
       step++;
     }
 
-    function start() {
+    function beginLoop() {
+      if (!playing || !ctx || !masterGain) return;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      const now = ctx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(0.36, now + 0.12);
+      tick();
+      timer = setInterval(tick, 680);
+    }
+
+    function ensureContext() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) {
         showToast("Background audio is not supported in this browser.");
         return false;
       }
-      if (!ctx) {
-        ctx = new AudioCtx();
-        masterGain = ctx.createGain();
-        masterGain.gain.value = 0.35;
-        masterGain.connect(ctx.destination);
+      try {
+        if (!ctx || ctx.state === "closed") {
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.0001;
+          masterGain.connect(ctx.destination);
+        }
+        return true;
+      } catch {
+        showToast("Could not initialize audio playback.");
+        return false;
       }
-      if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {});
+    }
+
+    function start() {
+      if (!ensureContext()) return false;
+      if (cleanupTimer) {
+        clearTimeout(cleanupTimer);
+        cleanupTimer = null;
       }
-      if (playing) return true;
+      if (playing) {
+        emit();
+        return true;
+      }
+
       playing = true;
-      tick();
-      timer = setInterval(tick, 680);
+      emit();
+
+      if (ctx.state === "suspended") {
+        ctx
+          .resume()
+          .then(() => {
+            if (playing) beginLoop();
+          })
+          .catch(() => {
+            playing = false;
+            emit();
+            showToast("Tap again to allow audio in your browser.");
+          });
+      } else {
+        beginLoop();
+      }
       return true;
     }
 
@@ -273,9 +346,24 @@ window.MEMORA_CORE = (() => {
         clearInterval(timer);
         timer = null;
       }
+      if (ctx && masterGain) {
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      }
+      if (cleanupTimer) clearTimeout(cleanupTimer);
+      cleanupTimer = setTimeout(() => {
+        if (!playing) stopActiveNodes();
+        cleanupTimer = null;
+      }, 90);
+      emit();
     }
 
     function toggle() {
+      const nowMs = Date.now();
+      if (nowMs - lastToggleAt < 180) return playing;
+      lastToggleAt = nowMs;
       if (playing) {
         stop();
       } else {
