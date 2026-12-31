@@ -41,7 +41,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=mp1" />
 </head>
 <body>
   <!-- Subtle Ambient Preloader -->
@@ -161,7 +161,14 @@
       </div>
       <nav class="mobile-nav-links" aria-label="Mobile navigation">
         <a href="#/" class="mobile-nav-link" data-route="/">Home</a>
-        <a href="#/sample" class="mobile-nav-link" data-route="/sample">Explore Sample</a>
+        <a href="#/sample/home" class="mobile-nav-link" data-route="/sample">Explore Sample</a>
+        <div class="mobile-sample-sublinks" aria-label="Sample website pages">
+          <a href="#/our-story" class="mobile-sublink">Our Story</a>
+          <a href="#/gallery" class="mobile-sublink">Gallery</a>
+          <a href="#/letter" class="mobile-sublink">My Letter</a>
+          <a href="#/wishes" class="mobile-sublink">Wishes</a>
+          <a href="#/surprise" class="mobile-sublink">Surprise</a>
+        </div>
         <a href="#/packages" class="mobile-nav-link" data-route="/packages">Packages &amp; Order</a>
         <a href="#/details" class="mobile-nav-link" data-route="/details">All Details</a>
         <a href="#/contact" class="mobile-nav-link" data-route="/contact">Contact</a>
@@ -293,14 +300,14 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts (ordered cleanly for zero-build compatibility) -->
-  <script src="js/data.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/core.js"></script>
-  <script src="js/pages/home.js"></script>
-  <script src="js/pages/sample.js"></script>
-  <script src="js/pages/packages.js"></script>
-  <script src="js/pages/details.js"></script>
-  <script src="js/pages/contact.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=mp1"></script>
+  <script src="js/icons.js?v=mp1"></script>
+  <script src="js/core.js?v=mp1"></script>
+  <script src="js/pages/home.js?v=mp1"></script>
+  <script src="js/pages/sample.js?v=mp1"></script>
+  <script src="js/pages/packages.js?v=mp1"></script>
+  <script src="js/pages/details.js?v=mp1"></script>
+  <script src="js/pages/contact.js?v=mp1"></script>
+  <script src="js/app.js?v=mp1"></script>
 </body>
 </html>
