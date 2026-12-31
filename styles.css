@@ -3364,6 +3364,319 @@ textarea.form-control {
   }
 }
 
+/* ==========================================================================
+   Tactile Touchables Makeover & Floating Music Control
+   ========================================================================== */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Elevated tactile finish for all buttons */
+.btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.24s var(--ease-out),
+    box-shadow 0.26s var(--ease-out),
+    background 0.28s var(--ease-out),
+    border-color 0.26s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2.5px) scale(1.01);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.965);
+  transition-duration: 0.1s;
+}
+
+.btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 34px rgba(255, 95, 162, 0.34),
+    0 0 0 1px rgba(255, 148, 194, 0.28);
+}
+
+.btn-gold {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 34px rgba(244, 201, 122, 0.28);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 48%, transparent 72%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-out);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-outline {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.btn-whatsapp {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 12px 34px rgba(37, 211, 102, 0.3);
+}
+
+/* Navigation & pill tabs */
+.nav-link,
+.mockup-tab,
+.chapter-btn,
+.filter-pill,
+.details-jump-pill {
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.22s ease,
+    background 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.nav-link:active,
+.mockup-tab:active,
+.chapter-btn:active,
+.filter-pill:active,
+.details-jump-pill:active {
+  transform: scale(0.95);
+}
+
+.chapter-btn.is-active,
+.filter-pill.is-active,
+.mockup-tab.is-active {
+  background: linear-gradient(120deg, rgba(255, 95, 162, 0.3), rgba(184, 146, 255, 0.28));
+  border-color: rgba(255, 148, 194, 0.48);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px rgba(255, 95, 162, 0.22);
+}
+
+.filter-pill,
+.details-jump-pill {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.details-jump-pill:hover,
+.filter-pill:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px rgba(184, 146, 255, 0.18);
+}
+
+/* Upgraded Music Toggle Button */
+.music-toggle-btn {
+  min-height: 40px;
+  padding: 9px 18px;
+  gap: 9px;
+  border: 1px solid rgba(244, 201, 122, 0.44);
+  background: linear-gradient(135deg, rgba(244, 201, 122, 0.14), rgba(255, 95, 162, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 22px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.2s var(--ease-out),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.music-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 201, 122, 0.72);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 26px rgba(244, 201, 122, 0.22);
+}
+
+.music-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+.music-btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.music-btn-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.music-toggle-btn.is-playing {
+  background: linear-gradient(125deg, rgba(255, 95, 162, 0.42), rgba(184, 146, 255, 0.36), rgba(244, 201, 122, 0.28));
+  border-color: rgba(255, 174, 210, 0.72);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0 0 3px rgba(255, 95, 162, 0.16),
+    0 12px 28px rgba(255, 95, 162, 0.32);
+  animation: musicPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 0 2px rgba(255, 95, 162, 0.18), 0 12px 28px rgba(255, 95, 162, 0.28); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 0 7px rgba(255, 95, 162, 0), 0 14px 32px rgba(255, 95, 162, 0.42); }
+}
+
+/* Global Floating Music Pill (shows whenever melody is playing) */
+.floating-music-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 78px;
+  z-index: 825;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 174, 210, 0.62);
+  background: linear-gradient(130deg, rgba(255, 95, 162, 0.85), rgba(143, 98, 232, 0.88));
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 14px 34px rgba(255, 95, 162, 0.38);
+  backdrop-filter: blur(14px);
+  transition: transform 0.22s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.floating-music-btn[hidden] {
+  display: none !important;
+}
+
+.floating-music-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.floating-music-btn:active {
+  transform: scale(0.95);
+}
+
+.floating-music-btn.is-playing .eq-bars span {
+  animation: eqBounce 0.78s ease-in-out infinite alternate;
+}
+.floating-music-btn.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+.floating-music-btn.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Tactile polish on cards, icon buttons, accordions & pricing tiers */
+.photo-placeholder-card:active {
+  transform: scale(0.97);
+}
+
+.addon-row {
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s var(--ease-out), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.addon-row:hover {
+  transform: translateX(3px);
+  border-color: var(--border-bright);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.addon-row:active {
+  transform: scale(0.985);
+}
+
+.addon-row.is-selected {
+  box-shadow:
+    inset 0 1px 0 rgba(250, 225, 178, 0.25),
+    0 10px 26px rgba(244, 201, 122, 0.14);
+}
+
+.faq-trigger {
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.faq-trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.faq-trigger:active {
+  background: rgba(255, 95, 162, 0.08);
+}
+
+.menu-toggle,
+.drawer-close,
+.lightbox-close,
+.back-to-top {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.34);
+  transition: transform 0.2s var(--ease-out), border-color 0.24s ease, background 0.24s ease, opacity 0.3s ease;
+}
+
+.menu-toggle:hover,
+.drawer-close:hover,
+.lightbox-close:hover {
+  border-color: var(--pink-soft);
+  background: rgba(255, 95, 162, 0.16);
+}
+
+.menu-toggle:active,
+.drawer-close:active,
+.lightbox-close:active,
+.back-to-top:active,
+.wax-seal-btn:active {
+  transform: scale(0.92);
+}
+
+.mobile-nav-link:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+  .btn,
+  .chapter-btn,
+  .filter-pill,
+  .details-jump-pill,
+  .music-toggle-btn,
+  .addon-row,
+  .mobile-nav-link {
+    min-height: 44px;
+  }
+
+  .floating-music-btn {
+    right: 16px;
+    bottom: 72px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
