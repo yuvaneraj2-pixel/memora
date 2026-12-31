@@ -125,27 +125,39 @@ window.MEMORA_DATA = {
       caption: "Your Favourite Memory",
       sub: "Opening highlight portrait",
       category: "highlights",
-      gradient: "linear-gradient(145deg, #ff6da8 0%, #8e5af5 100%)"
+      aspect: "tall",
+      ratio: "3 / 4",
+      album: "Highlights",
+      gradient: "linear-gradient(155deg, #ff6da8 0%, #8e5af5 100%)"
     },
     {
       id: 2,
-      caption: "Your Beautiful Moments",
-      sub: "Candid smile snapshot",
+      caption: "Golden Afternoon Together",
+      sub: "Wide candid landscape frame",
       category: "moments",
+      aspect: "landscape",
+      ratio: "16 / 10",
+      album: "Moments",
       gradient: "linear-gradient(145deg, #d79647 0%, #ff5f96 100%)"
     },
     {
       id: 3,
       caption: "Your Special Picture",
-      sub: "Signature frame together",
+      sub: "Signature square keepsake",
       category: "highlights",
+      aspect: "square",
+      ratio: "1 / 1",
+      album: "Highlights",
       gradient: "linear-gradient(145deg, #6d7cff 0%, #b86cff 100%)"
     },
     {
       id: 4,
       caption: "Your Memories Together",
-      sub: "A shared milestone day",
+      sub: "Milestone panoramic moment",
       category: "milestones",
+      aspect: "landscape",
+      ratio: "16 / 10",
+      album: "Milestones",
       gradient: "linear-gradient(145deg, #ff7eb3 0%, #f0b96e 100%)"
     },
     {
@@ -153,20 +165,29 @@ window.MEMORA_DATA = {
       caption: "A Day Worth Keeping",
       sub: "Unfiltered joy & laughter",
       category: "moments",
-      gradient: "linear-gradient(145deg, #43b5c7 0%, #8367f0 100%)"
+      aspect: "portrait",
+      ratio: "4 / 5",
+      album: "Moments",
+      gradient: "linear-gradient(155deg, #43b5c7 0%, #8367f0 100%)"
     },
     {
       id: 6,
-      caption: "That Golden Hour",
-      sub: "Warm sunset keepsake",
+      caption: "That Quiet Sunset",
+      sub: "Editorial warm keepsake",
       category: "highlights",
+      aspect: "tall",
+      ratio: "2 / 3",
+      album: "Highlights",
       gradient: "linear-gradient(145deg, #f4a261 0%, #c8559e 100%)"
     },
     {
       id: 7,
       caption: "Laughs We Never Forgot",
-      sub: "Behind-the-scenes joy",
+      sub: "Behind-the-scenes candid",
       category: "moments",
+      aspect: "square",
+      ratio: "1 / 1",
+      album: "Moments",
       gradient: "linear-gradient(145deg, #7f6eff 0%, #ff6da8 100%)"
     },
     {
@@ -174,20 +195,29 @@ window.MEMORA_DATA = {
       caption: "Little Things That Matter",
       sub: "Everyday magic captured",
       category: "moments",
+      aspect: "editorial",
+      ratio: "5 / 4",
+      album: "Moments",
       gradient: "linear-gradient(145deg, #56c2a8 0%, #6378d6 100%)"
     },
     {
       id: 9,
       caption: "Our Quiet Celebration",
-      sub: "Chapter highlight frame",
+      sub: "Chapter milestone portrait",
       category: "milestones",
-      gradient: "linear-gradient(145deg, #e07a9c 0%, #6d55b8 100%)"
+      aspect: "portrait",
+      ratio: "4 / 5",
+      album: "Milestones",
+      gradient: "linear-gradient(155deg, #e07a9c 0%, #6d55b8 100%)"
     },
     {
       id: 10,
       caption: "Forever In One Frame",
       sub: "Closing gallery memory",
       category: "milestones",
+      aspect: "landscape",
+      ratio: "16 / 10",
+      album: "Milestones",
       gradient: "linear-gradient(145deg, #b892ff 0%, #f4c97a 100%)"
     }
   ],
@@ -195,31 +225,43 @@ window.MEMORA_DATA = {
   sampleTimeline: [
     {
       date: "Chapter 01",
+      dateLabel: "Your Date Here",
       tag: "The Beginning",
       icon: "sparkles",
+      photoLabel: "First Memory Photo",
+      gradient: "linear-gradient(145deg, #ff6da8 0%, #8e5af5 100%)",
       title: "The Day Everything Changed",
-      text: "The moment a simple conversation turned into a memory worth holding onto. (Your own date and story appear here.)"
+      text: "The moment a simple conversation turned into a memory worth holding onto. Your own real date, place, and story appear in this chapter."
     },
     {
       date: "Chapter 02",
+      dateLabel: "Your Date Here",
       tag: "First Milestone",
       icon: "heart",
-      title: "Our First Unforgettable Celebration",
-      text: "From shared smiles to late-night laughs — this chapter frames the moment you first realized how special the bond truly was."
+      photoLabel: "Celebration Photo",
+      gradient: "linear-gradient(145deg, #d79647 0%, #ff5f96 100%)",
+      title: "An Unforgettable Celebration",
+      text: "From shared smiles to late-night laughs — this card highlights the milestone where the bond felt truly unforgettable."
     },
     {
       date: "Chapter 03",
+      dateLabel: "Your Date Here",
       tag: "Growing Closer",
       icon: "camera",
+      photoLabel: "Favourite Moment",
+      gradient: "linear-gradient(145deg, #43b5c7 0%, #8367f0 100%)",
       title: "Through Every Little Season",
-      text: "Quiet wins, exciting surprises, and milestones that made the journey richer together. Fully personalized with your words."
+      text: "Quiet wins, spontaneous adventures, and everyday joy woven together with your exact words and favourite photographs."
     },
     {
       date: "Chapter 04",
+      dateLabel: "Today & Always",
       tag: "Still Unfolding",
       icon: "crown",
+      photoLabel: "Latest Keepsake",
+      gradient: "linear-gradient(145deg, #b892ff 0%, #f4c97a 100%)",
       title: "Today & Every Chapter Ahead",
-      text: "A heartfelt toast to everything already lived and every beautiful memory still waiting to happen."
+      text: "A heartfelt toast to everything already lived and every beautiful memory still waiting to be captured."
     }
   ],
 
@@ -247,18 +289,45 @@ window.MEMORA_DATA = {
   sampleWishes: [
     {
       quote: "May every single day ahead bring you the same warmth, calm, and quiet happiness you bring to everyone around you.",
-      author: "A Heartfelt Wish — Sample Card",
+      author: "A Heartfelt Wish",
+      role: "Sample Card • Warm & Poetic",
+      style: "editorial",
       likes: 12
     },
     {
       quote: "Some moments pass in seconds, yet stay in the heart forever. Thank you for making ordinary days feel extraordinary.",
-      author: "From Someone Who Cares — Sample Card",
+      author: "From Someone Who Cares",
+      role: "Sample Card • Keepsake Note",
+      style: "gold",
       likes: 9
     },
     {
       quote: "Here is to brighter mornings, louder laughter, meaningful adventures, and memories we will smile about years from now.",
-      author: "Best Wishes Always — Sample Card",
+      author: "Best Wishes Always",
+      role: "Sample Card • Future Dreams",
+      style: "aura",
       likes: 15
+    },
+    {
+      quote: "Never forget how deeply appreciated your kindness, patience, and laughter are — even on the quietest days.",
+      author: "A Little Reminder",
+      role: "Sample Card • Family / Friend",
+      style: "glass",
+      likes: 11
+    },
+    {
+      quote: "If we could bottle every happy memory from the chapters behind us, it would glow like an entire starry sky.",
+      author: "With Gratitude",
+      role: "Sample Card • Highlight Quote",
+      style: "wide",
+      likes: 18
+    },
+    {
+      quote: "May your next chapter be lighter, bolder, softer, and filled with people who celebrate you exactly as you are.",
+      author: "Always Rooting For You",
+      role: "Sample Card • Closing Wish",
+      style: "minimal",
+      likes: 14
     }
   ],
 
